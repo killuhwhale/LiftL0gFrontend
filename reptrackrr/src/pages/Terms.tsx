@@ -1,70 +1,104 @@
-import AnimatedSection from "../components/AnimatedSection";
-
 export default function Terms() {
   return (
     <div className="min-h-screen pt-24 pb-20">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <AnimatedSection className="mb-12">
+        <div className="mb-12">
           <span className="section-label mb-4">Legal</span>
-          <h1 className="text-4xl font-black text-white mt-4 mb-2">Terms of Service</h1>
+          <h1 className="text-4xl font-black text-white mt-6 mb-4">Terms of Service</h1>
           <p className="text-slate-500 text-sm">Last updated: January 2025</p>
-        </AnimatedSection>
+        </div>
 
-        <AnimatedSection delay={0.1}>
-          <div className="space-y-6 text-slate-300 text-sm leading-relaxed">
-            {[
-              {
-                title: "1. Acceptance of Terms",
-                body: `By downloading, installing, or using RepTrackrr (the "App"), you agree to be bound by these Terms of Service. If you disagree with any part of these terms, you may not use the App.`,
-              },
-              {
-                title: "2. User Accounts",
-                body: `You are responsible for maintaining the confidentiality of your account credentials and for all activities that occur under your account. You must provide accurate and complete information when creating an account. You must be at least 13 years of age to use RepTrackrr.`,
-              },
-              {
-                title: "3. Premium Membership",
-                body: `RepTrackrr offers a Premium membership subscription ("Premium") for a monthly fee. By subscribing to Premium, you authorize us to charge your payment method on a recurring monthly basis. Premium memberships automatically renew unless cancelled. You may cancel your subscription at any time through the Stripe Customer Portal, and you will retain access to Premium features until the end of your current billing period.`,
-              },
-              {
-                title: "4. Free Tier Limitations",
-                body: `Free accounts are subject to usage limits, including a maximum of one (1) workout per day and display of advertisements. These limits may change at our discretion with notice to users.`,
-              },
-              {
-                title: "5. Refund Policy",
-                body: `All purchases are final. We do not offer refunds for partial periods, unused features, or cancelled subscriptions. If you experience a billing error, please contact support@reptrackrr.com within 30 days of the charge.`,
-              },
-              {
-                title: "6. Acceptable Use",
-                body: `You agree not to: use the App for any unlawful purpose; attempt to gain unauthorized access to any portion of the App; interfere with or disrupt the App's servers or networks; create multiple accounts to circumvent usage limits; or reverse engineer, decompile, or attempt to extract source code from the App.`,
-              },
-              {
-                title: "7. User Content",
-                body: `You retain ownership of workout data and other content you create in the App. By using the App, you grant us a limited license to store, process, and display your content solely to provide the service to you.`,
-              },
-              {
-                title: "8. Disclaimer of Warranties",
-                body: `RepTrackrr is provided "as is" and "as available" without warranties of any kind. We do not warrant that the App will be uninterrupted, error-free, or free of viruses. Workout plans and AI-generated content are for informational purposes only and not medical advice. Always consult a healthcare provider before starting a new exercise program.`,
-              },
-              {
-                title: "9. Limitation of Liability",
-                body: `To the maximum extent permitted by law, we shall not be liable for any indirect, incidental, special, consequential, or punitive damages resulting from your use of or inability to use the App.`,
-              },
-              {
-                title: "10. Changes to Terms",
-                body: `We reserve the right to modify these Terms at any time. Continued use of the App after changes constitutes acceptance of the new Terms. We will provide notice of material changes via email or in-app notification.`,
-              },
-              {
-                title: "11. Contact",
-                body: `For questions about these Terms, contact us at support@reptrackrr.com`,
-              },
-            ].map((section) => (
-              <div key={section.title} className="card p-6">
-                <h2 className="text-white font-bold text-base mb-3">{section.title}</h2>
-                <p className="text-slate-400">{section.body}</p>
+        <div className="space-y-8">
+          {[
+            {
+              title: "1. Acceptance of Terms",
+              content: `By downloading, installing, or using RepTrackrr ("the App"), you agree to be bound by these Terms of Service. If you do not agree to these terms, do not use the App.`,
+            },
+            {
+              title: "2. Description of Service",
+              content: `RepTrackrr is a fitness tracking application that allows users to log workouts, track progress, access training plans, and manage gym classes. The App is available in a free tier and a paid Premium tier.`,
+            },
+            {
+              title: "3. Account Registration",
+              content: `You must create an account to use RepTrackrr. You are responsible for:
+
+• Providing accurate account information
+• Maintaining the security of your password
+• All activity that occurs under your account
+• Notifying us immediately of any unauthorized use
+
+You may not create accounts for others or use another person's account without permission.`,
+            },
+            {
+              title: "4. Premium Subscription",
+              content: `RepTrackrr Premium is a paid subscription service.
+
+**Billing:** Premium subscriptions are billed monthly or as otherwise specified at the time of purchase. By subscribing, you authorize us (via Stripe) to charge your payment method on a recurring basis.
+
+**Cancellation:** You may cancel your subscription at any time via the Stripe Customer Portal accessible from our website or by contacting support. Cancellation takes effect at the end of your current billing period — you retain Premium access until then.
+
+**Refunds:** We do not offer refunds for partial subscription periods. If you believe you were charged in error, contact support@reptrackrr.com within 14 days.
+
+**Price Changes:** We may change subscription prices with 30 days' notice. Continued use after the change constitutes acceptance.`,
+            },
+            {
+              title: "5. Usage Limits",
+              content: `To maintain service quality and prevent abuse, the following limits apply:
+
+• Free users: 1 workout log per day
+• Premium users: 15 workout logs per day
+• Maximum 15 gyms per user
+• Maximum 15 classes per gym
+
+These limits may change over time.`,
+            },
+            {
+              title: "6. Prohibited Conduct",
+              content: `You agree not to:
+
+• Use the App for any unlawful purpose
+• Attempt to gain unauthorized access to any systems or accounts
+• Scrape, crawl, or extract data from the App
+• Reverse engineer, decompile, or disassemble any part of the App
+• Use the App to spam or harass other users
+• Circumvent any rate limiting or abuse prevention measures
+• Create false or misleading workout data to manipulate leaderboards`,
+            },
+            {
+              title: "7. Intellectual Property",
+              content: `RepTrackrr and its content, features, and functionality are owned by us and protected by copyright, trademark, and other intellectual property laws. You may not copy, modify, distribute, or create derivative works without our express written permission.
+
+Your workout data belongs to you. We grant you the right to export your data at any time.`,
+            },
+            {
+              title: "8. Disclaimer of Warranties",
+              content: `THE APP IS PROVIDED "AS IS" WITHOUT WARRANTIES OF ANY KIND. WE DO NOT WARRANT THAT THE APP WILL BE UNINTERRUPTED, ERROR-FREE, OR FREE OF VIRUSES.
+
+RepTrackrr is a tool, not a medical device. Consult a physician before starting any exercise program. We are not responsible for any injuries that result from use of the App.`,
+            },
+            {
+              title: "9. Limitation of Liability",
+              content: `TO THE MAXIMUM EXTENT PERMITTED BY LAW, WE SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, INCLUDING LOST PROFITS, ARISING OUT OF YOUR USE OF THE APP.
+
+Our total liability to you for any claims arising from your use of the App shall not exceed the amount you paid us in the 12 months preceding the claim.`,
+            },
+            {
+              title: "10. Changes to Terms",
+              content: `We may update these Terms at any time. We'll notify you of material changes via email or in-app notification with at least 14 days' notice. Continued use after the effective date constitutes acceptance.`,
+            },
+            {
+              title: "11. Contact",
+              content: `Questions about these Terms? Contact us at:\n\n📧 support@reptrackrr.com`,
+            },
+          ].map((section) => (
+            <section key={section.title}>
+              <h2 className="text-xl font-bold text-white mb-3">{section.title}</h2>
+              <div className="text-slate-400 text-sm leading-relaxed whitespace-pre-line">
+                {section.content}
               </div>
-            ))}
-          </div>
-        </AnimatedSection>
+            </section>
+          ))}
+        </div>
       </div>
     </div>
   );

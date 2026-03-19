@@ -1,73 +1,89 @@
-# React + TypeScript + Vite
+# RepTrackrr — Landing Page
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Marketing website for the RepTrackrr fitness tracking app. Built with React + Vite + Tailwind CSS, integrated with Stripe for membership purchases.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **React 19** + **TypeScript**
+- **Vite** — fast builds, great DX
+- **Tailwind CSS v3** — utility-first styling
+- **Framer Motion** — scroll animations & transitions
+- **React Router v6** — client-side routing
+- **Stripe.js** — checkout session initiation
+- **Axios** — API calls to Django backend
 
-## React Compiler
+## Pages
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Route | Description |
+|-------|-------------|
+| `/` | Landing page (Hero, Features, Comparison, Testimonials, Download) |
+| `/pricing` | Full pricing page with Stripe Checkout + FAQ |
+| `/manage-subscription` | Stripe Customer Portal redirect |
+| `/success` | Post-checkout success |
+| `/cancel` | Checkout cancelled |
+| `/privacy` | Privacy Policy |
+| `/terms` | Terms of Service |
 
-## Expanding the ESLint configuration
+## Setup
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+cp .env.example .env.local
+# Fill in your values (Stripe keys, backend URL, store links)
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Environment Variables
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| Variable | Description |
+|----------|-------------|
+| `VITE_STRIPE_PUBLISHABLE_KEY` | Stripe publishable key (pk_live_xxx) |
+| `VITE_STRIPE_PRICE_ID` | Stripe Price ID for Premium membership |
+| `VITE_BACKEND_URL` | Django backend URL (e.g. https://api.reptrackrr.com) |
+| `VITE_APP_STORE_URL` | iOS App Store link |
+| `VITE_PLAY_STORE_URL` | Google Play Store link |
+| `VITE_MEMBERSHIP_PRICE` | Display price (e.g. $9.99) |
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Backend Endpoints Expected
+
+The frontend calls these Django endpoints:
+
+| Endpoint | Method | Purpose |
+|----------|--------|---------|
+| `/hooks/stripe/create-checkout/` | POST | Create Stripe Checkout Session |
+| `/hooks/stripe/customer-portal/` | POST | Get Customer Portal URL by email |
+
+### create-checkout payload
+```json
+{ "price_id": "price_xxx", "success_url": "https://...", "cancel_url": "https://..." }
+```
+Returns: `{ "session_id": "cs_xxx" }` or `{ "checkout_url": "https://..." }`
+
+### customer-portal payload
+```json
+{ "email": "user@example.com" }
+```
+Returns: `{ "url": "https://billing.stripe.com/..." }`
+
+## Build & Deploy
+
+```bash
+npm run build    # Outputs to dist/
+```
+
+Deploy `dist/` to DigitalOcean App Platform, Spaces, or Droplet with Nginx.
+
+### Nginx config snippet (Droplet)
+```nginx
+server {
+    listen 80;
+    server_name reptrackrr.com www.reptrackrr.com;
+    root /var/www/reptrackrr/dist;
+    index index.html;
+
+    # SPA routing — all routes serve index.html
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}
 ```
