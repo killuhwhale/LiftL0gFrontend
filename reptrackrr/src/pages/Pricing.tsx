@@ -1,13 +1,15 @@
 import { useState } from "react";
 
-import { Check, X, Zap, Shield, RefreshCw, ChevronDown, ChevronUp } from "lucide-react";
+import { Check, X, Zap, Shield, RefreshCw, ChevronDown } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 import AnimatedSection from "../components/AnimatedSection";
 import { STRIPE_CONFIG, APP_CONFIG } from "../config/stripe";
+import { useToast } from "../components/Toast";
 import axios from "axios";
 
 const features = [
   { label: "Workout logging", free: true, premium: true },
-  { label: "Basic progress charts", free: true, premium: true },
+  { label: "Progress charts", free: true, premium: true },
   { label: "Exercise library", free: "Basic", premium: "Full (500+)" },
   { label: "Workouts per day", free: "1", premium: "15" },
   { label: "Ad-free experience", free: false, premium: true },
@@ -20,39 +22,37 @@ const features = [
 const faqs = [
   {
     q: "How does billing work?",
-    a: "RepTrackrr Premium is a monthly subscription charged through Stripe. You'll be billed once per month on the date you subscribed. You can cancel at any time from the Manage Subscription page, and you'll retain access until the end of your current billing period.",
+    a: "RepTrackrr Premium is a monthly subscription billed through Stripe. You're charged once per month on your signup date. Cancel anytime from the Manage Subscription page — you keep access until the end of your billing period.",
   },
   {
     q: "Can I cancel at any time?",
-    a: "Yes, absolutely. There are no contracts or lock-ins. Cancel your subscription from the Manage Subscription page and you won't be charged again. You'll keep premium access until your current period ends.",
+    a: "Yes, absolutely — no contracts, no lock-ins. Cancel from Manage Subscription and you won't be charged again. You'll keep Premium access until your current period ends.",
   },
   {
     q: "Does this work on both iOS and Android?",
-    a: "Yes! The RepTrackrr app is available on both iOS (App Store) and Android (Google Play). Your premium subscription works across all your devices.",
+    a: "Yes. RepTrackrr is available on the App Store and Google Play. One Premium subscription works across all your devices.",
   },
   {
     q: "What payment methods are accepted?",
-    a: "We accept all major credit and debit cards (Visa, Mastercard, American Express, Discover) through Stripe, a secure payment processor trusted by millions of businesses.",
+    a: "All major credit and debit cards via Stripe — Visa, Mastercard, Amex, Discover. Stripe is PCI-DSS Level 1 certified; we never see your card details.",
   },
   {
-    q: "I already have Premium from the app store. Do I need to subscribe again?",
-    a: "In-app purchases on iOS/Android are handled separately through Apple/Google. This website offers web-based subscriptions through Stripe. Your premium access is tied to your account email regardless of how you subscribed.",
+    q: "I already have Premium from the App Store. Do I need to subscribe again?",
+    a: "No. In-app purchases (iOS/Android) are managed separately through Apple/Google. This page is for web subscriptions through Stripe. Your Premium access is tied to your account email regardless of how you subscribed.",
   },
 ];
 
 export default function Pricing() {
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const { error: toastError } = useToast();
 
   const handleCheckout = async () => {
     setLoading(true);
-    setError("");
 
     try {
-      // Call backend to create Stripe Checkout Session
       const response = await axios.post(
-        `${STRIPE_CONFIG.backendUrl}/hooks/stripe/create-checkout/`,
+        `${STRIPE_CONFIG.backendUrl}/api/v1/stripe/create-checkout/`,
         {
           price_id: STRIPE_CONFIG.priceId,
           success_url: `${window.location.origin}/success`,
@@ -60,32 +60,33 @@ export default function Pricing() {
         }
       );
 
-      const { session_id, checkout_url } = response.data;
+      const { url, session_id } = response.data;
 
-      if (checkout_url) {
-        window.location.href = checkout_url;
+      if (url) {
+        window.location.href = url;
         return;
       }
 
       if (session_id) {
-        // Fallback: if no checkout_url but have session_id
-        window.location.href = `https://checkout.stripe.com/pay/${session_id}`;
+        // Fallback: if backend only returns session_id, construct the checkout URL
+        // stripe.redirectToCheckout is deprecated in newer Stripe.js versions
+        window.location.href = `https://checkout.stripe.com/c/pay/${session_id}`;
       }
     } catch (err: any) {
-      console.error("Checkout error:", err);
-      setError(
-        err?.response?.data?.detail ||
-        "Unable to start checkout. Please try again or contact support."
-      );
-    } finally {
       setLoading(false);
+      const msg =
+        err?.response?.data?.detail ||
+        err?.response?.data?.error ||
+        "Unable to start checkout. Please try again.";
+      toastError("Checkout failed", msg);
     }
   };
 
   return (
-    <div className="min-h-screen pt-24 pb-20">
+    <div className="min-h-screen pt-24 pb-24">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
+
+        {/* ── Header ── */}
         <AnimatedSection className="text-center mb-16">
           <span className="section-label mb-4">Pricing</span>
           <h1 className="text-4xl sm:text-6xl font-black text-white mb-4 mt-6">
@@ -93,18 +94,18 @@ export default function Pricing() {
             <span className="gradient-text">Unlimited gains.</span>
           </h1>
           <p className="text-slate-400 text-xl max-w-xl mx-auto">
-            Unlock your full potential with RepTrackrr Premium.
-            Cancel anytime, no questions asked.
+            Everything unlocked. Cancel anytime. No BS.
           </p>
         </AnimatedSection>
 
-        {/* Pricing Card */}
+        {/* ── Pricing card ── */}
         <AnimatedSection delay={0.1} className="max-w-md mx-auto mb-16">
-          <div
+          <motion.div
+            whileHover={{ scale: 1.01 }}
+            transition={{ type: "spring", stiffness: 300, damping: 25 }}
             className="rounded-3xl border border-orange-500/40 p-8 glow-orange relative"
             style={{ background: "linear-gradient(145deg, #1A1A2E, #111118)" }}
           >
-            {/* Badge */}
             <div className="absolute -top-4 left-1/2 -translate-x-1/2">
               <span className="px-5 py-1.5 rounded-full text-sm font-bold"
                 style={{ background: "linear-gradient(135deg, #F97316, #FB923C)", color: "white" }}>
@@ -121,53 +122,47 @@ export default function Pricing() {
               <p className="text-slate-500 text-sm mt-2">Billed monthly · Cancel anytime</p>
             </div>
 
-            {/* Features list */}
             <ul className="space-y-3 mb-8">
               {[
-                "Everything in Free, plus:",
-                "Zero ads forever",
-                "Up to 15 workouts per day",
-                "AI-powered workout generator",
-                "World-class training plans",
-                "Create Gyms & Classes",
-                "Priority support",
+                { label: "Everything in Free, plus:", header: true },
+                { label: "Zero ads forever" },
+                { label: "Up to 15 workouts per day" },
+                { label: "AI-powered workout generator" },
+                { label: "World-class training plans" },
+                { label: "Create Gyms & Classes" },
+                { label: "Priority support" },
               ].map((item, i) => (
-                <li key={i} className={`flex items-center gap-3 ${i === 0 ? "text-slate-500 text-sm" : ""}`}>
-                  {i > 0 && <Check className="w-4 h-4 text-orange-400 shrink-0" />}
-                  <span className={i === 0 ? "text-slate-500 text-sm font-medium" : "text-slate-200 text-sm"}>
-                    {item}
+                <li key={i} className={`flex items-center gap-3 ${item.header ? "" : ""}`}>
+                  {!item.header && <Check className="w-4 h-4 text-orange-400 shrink-0" />}
+                  <span className={item.header ? "text-slate-500 text-sm font-medium" : "text-slate-200 text-sm"}>
+                    {item.label}
                   </span>
                 </li>
               ))}
             </ul>
 
-            {error && (
-              <div className="mb-4 p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm text-center">
-                {error}
-              </div>
-            )}
-
             <button
               onClick={handleCheckout}
               disabled={loading}
               className="btn-primary w-full text-base py-4 disabled:opacity-60 disabled:cursor-not-allowed"
+              aria-busy={loading}
             >
               {loading ? (
                 <span className="flex items-center justify-center gap-2">
-                  <RefreshCw className="w-4 h-4 animate-spin" />
+                  <RefreshCw className="w-4 h-4 animate-spin" aria-hidden />
                   Redirecting to Stripe...
                 </span>
               ) : (
                 <span className="flex items-center justify-center gap-2">
-                  <Zap className="w-4 h-4" />
+                  <Zap className="w-4 h-4" aria-hidden />
                   Get Premium Now
                 </span>
               )}
             </button>
-          </div>
+          </motion.div>
         </AnimatedSection>
 
-        {/* Trust signals */}
+        {/* ── Trust signals ── */}
         <AnimatedSection delay={0.2} className="flex flex-wrap justify-center gap-8 mb-20">
           {[
             { icon: Shield, text: "Secured by Stripe" },
@@ -175,13 +170,13 @@ export default function Pricing() {
             { icon: Check, text: "Instant activation" },
           ].map(({ icon: Icon, text }) => (
             <div key={text} className="flex items-center gap-2 text-slate-400">
-              <Icon className="w-4 h-4 text-orange-400" />
+              <Icon className="w-4 h-4 text-orange-400" aria-hidden />
               <span className="text-sm">{text}</span>
             </div>
           ))}
         </AnimatedSection>
 
-        {/* Feature Comparison Table */}
+        {/* ── Feature comparison table ── */}
         <AnimatedSection className="mb-20">
           <h2 className="text-2xl font-bold text-white text-center mb-8">Full Feature Comparison</h2>
           <div className="card overflow-hidden">
@@ -200,22 +195,18 @@ export default function Pricing() {
                 <span className="text-slate-300 text-sm">{f.label}</span>
                 <span className="text-center">
                   {typeof f.free === "boolean" ? (
-                    f.free ? (
-                      <Check className="w-4 h-4 text-green-400 mx-auto" />
-                    ) : (
-                      <X className="w-4 h-4 text-slate-600 mx-auto" />
-                    )
+                    f.free
+                      ? <Check className="w-4 h-4 text-green-400 mx-auto" />
+                      : <X className="w-4 h-4 text-slate-600 mx-auto" />
                   ) : (
                     <span className="text-slate-400 text-sm">{f.free}</span>
                   )}
                 </span>
                 <span className="text-center">
                   {typeof f.premium === "boolean" ? (
-                    f.premium ? (
-                      <Check className="w-4 h-4 text-orange-400 mx-auto" />
-                    ) : (
-                      <X className="w-4 h-4 text-slate-600 mx-auto" />
-                    )
+                    f.premium
+                      ? <Check className="w-4 h-4 text-orange-400 mx-auto" />
+                      : <X className="w-4 h-4 text-slate-600 mx-auto" />
                   ) : (
                     <span className="text-orange-400 text-sm font-medium">{f.premium}</span>
                   )}
@@ -225,30 +216,54 @@ export default function Pricing() {
           </div>
         </AnimatedSection>
 
-        {/* FAQ */}
+        {/* ── FAQ with smooth animation ── */}
         <AnimatedSection>
           <h2 className="text-2xl font-bold text-white text-center mb-8">Frequently Asked Questions</h2>
-          <div className="space-y-3 max-w-2xl mx-auto">
-            {faqs.map((faq, i) => (
-              <div key={i} className="card">
-                <button
-                  onClick={() => setOpenFaq(openFaq === i ? null : i)}
-                  className="w-full flex items-center justify-between p-5 text-left"
+          <div className="space-y-3 max-w-2xl mx-auto" role="list">
+            {faqs.map((faq, i) => {
+              const isOpen = openFaq === i;
+              return (
+                <div
+                  key={i}
+                  className={`card overflow-hidden transition-colors duration-200 ${isOpen ? "border-orange-500/30" : ""}`}
+                  role="listitem"
                 >
-                  <span className="font-medium text-white text-sm pr-4">{faq.q}</span>
-                  {openFaq === i ? (
-                    <ChevronUp className="w-4 h-4 text-orange-400 shrink-0" />
-                  ) : (
-                    <ChevronDown className="w-4 h-4 text-slate-500 shrink-0" />
-                  )}
-                </button>
-                {openFaq === i && (
-                  <div className="px-5 pb-5 border-t border-brand-border pt-4">
-                    <p className="text-slate-400 text-sm leading-relaxed">{faq.a}</p>
-                  </div>
-                )}
-              </div>
-            ))}
+                  <button
+                    onClick={() => setOpenFaq(isOpen ? null : i)}
+                    className="w-full flex items-center justify-between p-5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-inset rounded-2xl"
+                    aria-expanded={isOpen}
+                    aria-controls={`faq-${i}`}
+                    id={`faq-btn-${i}`}
+                  >
+                    <span className="font-medium text-white text-sm pr-4">{faq.q}</span>
+                    <motion.div
+                      animate={{ rotate: isOpen ? 180 : 0 }}
+                      transition={{ duration: 0.2 }}
+                    >
+                      <ChevronDown className={`w-4 h-4 shrink-0 ${isOpen ? "text-orange-400" : "text-slate-500"}`} />
+                    </motion.div>
+                  </button>
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        id={`faq-${i}`}
+                        role="region"
+                        aria-labelledby={`faq-btn-${i}`}
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.25, ease: [0.04, 0.62, 0.23, 0.98] }}
+                        style={{ overflow: "hidden" }}
+                      >
+                        <div className="px-5 pb-5 border-t border-brand-border pt-4">
+                          <p className="text-slate-400 text-sm leading-relaxed">{faq.a}</p>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
           </div>
         </AnimatedSection>
       </div>

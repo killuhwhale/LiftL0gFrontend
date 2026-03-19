@@ -1,5 +1,6 @@
 import Hero from "../sections/Hero";
 import Problem from "../sections/Problem";
+import HowItWorks from "../sections/HowItWorks";
 import Features from "../sections/Features";
 import Comparison from "../sections/Comparison";
 import Testimonials from "../sections/Testimonials";
@@ -10,6 +11,7 @@ export default function Home() {
     <>
       <Hero />
       <Problem />
+      <HowItWorks />
       <Features />
       <Comparison />
       <Testimonials />

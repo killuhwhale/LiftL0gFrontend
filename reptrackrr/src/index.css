@@ -16,6 +16,41 @@
     background-color: #0A0A0F;
   }
 
+  /* Visible focus rings for keyboard navigation — meets WCAG 2.1 AA */
+  :focus-visible {
+    outline: 2px solid #F97316;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  /* Remove focus ring for mouse users (`:focus` without `:focus-visible`) */
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  /* Screen-reader-only utility */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+  .focus\:not-sr-only:focus {
+    position: fixed;
+    width: auto;
+    height: auto;
+    padding: 0.5rem 1rem;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+  }
+
   ::-webkit-scrollbar {
     width: 6px;
   }
