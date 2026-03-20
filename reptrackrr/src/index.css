@@ -3,130 +3,121 @@
 @tailwind utilities;
 
 @layer base {
-  * {
-    box-sizing: border-box;
-  }
+  * { box-sizing: border-box; }
 
-  html {
-    scroll-behavior: smooth;
-  }
+  html { scroll-behavior: smooth; }
 
   body {
     @apply bg-brand-dark text-slate-100 font-sans antialiased;
-    background-color: #0A0A0F;
+    background-color: #0f172a;  /* app: slate-900 backgroundColor */
   }
 
-  /* Visible focus rings for keyboard navigation — meets WCAG 2.1 AA */
+  /* Visible focus rings — WCAG 2.1 AA */
   :focus-visible {
-    outline: 2px solid #F97316;
+    outline: 2px solid #005aff;
     outline-offset: 3px;
     border-radius: 6px;
   }
+  :focus:not(:focus-visible) { outline: none; }
 
-  /* Remove focus ring for mouse users (`:focus` without `:focus-visible`) */
-  :focus:not(:focus-visible) {
-    outline: none;
-  }
+  /* Scrollbar */
+  ::-webkit-scrollbar       { width: 6px; }
+  ::-webkit-scrollbar-track { background: #0f172a; }
+  ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+  ::-webkit-scrollbar-thumb:hover { background: #005aff; }
 
-  /* Screen-reader-only utility */
+  /* Screen-reader only */
   .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border-width: 0;
+    position: absolute; width: 1px; height: 1px;
+    padding: 0; margin: -1px; overflow: hidden;
+    clip: rect(0,0,0,0); white-space: nowrap; border-width: 0;
   }
   .focus\:not-sr-only:focus {
-    position: fixed;
-    width: auto;
-    height: auto;
-    padding: 0.5rem 1rem;
-    margin: 0;
-    overflow: visible;
-    clip: auto;
-    white-space: normal;
-  }
-
-  ::-webkit-scrollbar {
-    width: 6px;
-  }
-
-  ::-webkit-scrollbar-track {
-    @apply bg-brand-dark;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    @apply bg-brand-border rounded-full;
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    @apply bg-orange-500;
+    position: fixed; width: auto; height: auto;
+    padding: 0.5rem 1rem; margin: 0;
+    overflow: visible; clip: auto; white-space: normal;
   }
 }
 
 @layer components {
+
+  /* ── Buttons ── */
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold text-white transition-all duration-200;
-    background: linear-gradient(135deg, #F97316, #FB923C);
-    box-shadow: 0 0 20px rgba(249, 115, 22, 0.3);
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl
+           font-semibold text-white transition-all duration-200;
+    background: linear-gradient(135deg, #005aff, #0080ff);
+    box-shadow: 0 0 20px rgba(0, 90, 255, 0.35);
   }
   .btn-primary:hover {
-    box-shadow: 0 0 30px rgba(249, 115, 22, 0.5);
+    background: linear-gradient(135deg, #0047d4, #005aff);
+    box-shadow: 0 0 32px rgba(0, 90, 255, 0.55), 0 0 64px rgba(0, 209, 178, 0.1);
     transform: translateY(-1px);
   }
-  .btn-primary:active {
-    transform: translateY(0);
+  .btn-primary:active  { transform: translateY(0); }
+  .btn-primary:disabled {
+    background: linear-gradient(135deg, #334155, #475569);
+    box-shadow: none;
+    cursor: not-allowed;
   }
 
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold text-slate-200 border border-brand-border transition-all duration-200;
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl
+           font-semibold text-slate-200 border border-brand-border
+           transition-all duration-200;
     background: rgba(255, 255, 255, 0.03);
     backdrop-filter: blur(8px);
   }
   .btn-ghost:hover {
-    @apply border-orange-500 text-orange-400;
-    background: rgba(249, 115, 22, 0.05);
+    @apply border-brand-sky text-brand-sky;
+    background: rgba(0, 90, 255, 0.06);
   }
 
+  /* ── Cards ── */
   .card {
     @apply rounded-2xl border border-brand-border;
-    background: linear-gradient(135deg, #111118, #1A1A2E);
+    background: linear-gradient(135deg, #162032, #1e293b);
   }
 
+  /* ── Section label pill ── */
   .section-label {
-    @apply inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold tracking-widest uppercase;
-    background: rgba(249, 115, 22, 0.1);
-    border: 1px solid rgba(249, 115, 22, 0.2);
-    color: #FB923C;
+    @apply inline-flex items-center gap-2 px-4 py-1.5 rounded-full
+           text-xs font-semibold tracking-widest uppercase;
+    background: rgba(0, 90, 255, 0.12);
+    border: 1px solid rgba(0, 90, 255, 0.25);
+    color: #38bdf8;  /* app accent sky-400 */
   }
 
+  /* ── Gradient text (blue → teal, mirrors app gradient feel) ── */
   .gradient-text {
-    background: linear-gradient(135deg, #F97316, #FB923C, #FCD34D);
+    background: linear-gradient(135deg, #38bdf8, #00d1b2);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
 
+  /* ── Navbar glassmorphism ── */
   .glass-nav {
-    background: rgba(10, 10, 15, 0.8);
+    background: rgba(15, 23, 42, 0.85);   /* slate-900 at 85% */
     backdrop-filter: blur(20px);
-    border-bottom: 1px solid rgba(42, 42, 62, 0.5);
+    border-bottom: 1px solid rgba(51, 65, 85, 0.6);
   }
 
+  /* ── Feature cards ── */
   .feature-card {
     @apply card p-6 transition-all duration-300 cursor-default;
   }
   .feature-card:hover {
-    border-color: rgba(249, 115, 22, 0.3);
-    box-shadow: 0 0 30px rgba(249, 115, 22, 0.1);
+    border-color: rgba(0, 90, 255, 0.35);
+    box-shadow: 0 0 30px rgba(0, 90, 255, 0.12);
     transform: translateY(-4px);
   }
 
-  .glow-orange {
-    box-shadow: 0 0 40px rgba(249, 115, 22, 0.4), 0 0 80px rgba(249, 115, 22, 0.1);
+  /* ── Glow — blue/teal ── */
+  .glow-primary {
+    box-shadow: 0 0 40px rgba(0, 90, 255, 0.45),
+                0 0 80px rgba(0, 209, 178, 0.12);
   }
+
+  /* Legacy alias used in Pricing/Comparison */
+  .glow-orange { @apply glow-primary; }
 }

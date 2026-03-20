@@ -46,10 +46,10 @@ export default function Navbar() {
           {/* Logo */}
           <Link
             to="/"
-            className="flex items-center gap-2 group rounded-lg focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent focus-visible:outline-none"
+            className="flex items-center gap-2 group rounded-lg focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-transparent focus-visible:outline-none"
             aria-label="RepTrackrr — home"
           >
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-orange-500 to-amber-400 flex items-center justify-center shadow-lg group-hover:shadow-orange-500/40 transition-shadow">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-primary to-brand-teal flex items-center justify-center shadow-lg group-hover:shadow-brand-primary/40 transition-shadow">
               <Dumbbell className="w-4 h-4 text-white" aria-hidden />
             </div>
             <span className="font-bold text-lg text-white tracking-tight">
@@ -66,7 +66,7 @@ export default function Navbar() {
                   key={link.label}
                   href={link.href}
                   aria-current={isActive ? "page" : undefined}
-                  className={`text-sm transition-colors hover:text-white focus-visible:outline-none focus-visible:text-orange-400 ${
+                  className={`text-sm transition-colors hover:text-white focus-visible:outline-none focus-visible:text-brand-sky ${
                     isActive ? "text-white" : "text-slate-400"
                   }`}
                 >
@@ -89,7 +89,7 @@ export default function Navbar() {
 
           {/* Mobile menu toggle */}
           <button
-            className="md:hidden text-slate-400 hover:text-white transition-colors p-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500"
+            className="md:hidden text-slate-400 hover:text-white transition-colors p-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={menuOpen}
@@ -122,7 +122,7 @@ export default function Navbar() {
                   key={link.label}
                   href={link.href}
                   onClick={() => setMenuOpen(false)}
-                  className="block py-3 text-slate-300 hover:text-white transition-colors border-b border-brand-border/50 text-sm focus-visible:outline-none focus-visible:text-orange-400"
+                  className="block py-3 text-slate-300 hover:text-white transition-colors border-b border-brand-border/50 text-sm focus-visible:outline-none focus-visible:text-brand-sky"
                 >
                   {link.label}
                 </a>

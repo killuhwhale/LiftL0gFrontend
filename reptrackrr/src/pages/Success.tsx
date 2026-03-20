@@ -59,7 +59,7 @@ export default function Success() {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <RefreshCw className="w-10 h-10 text-orange-400 animate-spin mx-auto mb-4" />
+          <RefreshCw className="w-10 h-10 text-brand-sky animate-spin mx-auto mb-4" />
           <p className="text-slate-400">Confirming your purchase…</p>
         </div>
       </div>
@@ -111,7 +111,7 @@ export default function Success() {
               transition={{ duration: Math.random() * 2 + 2, delay: Math.random() * 0.8, ease: "easeIn" }}
               className="absolute w-2 h-2 rounded-sm"
               style={{
-                background: ["#F97316", "#FB923C", "#FCD34D", "#22C55E", "#3B82F6", "#A855F7"][
+                background: ["#005aff", "#38bdf8", "#00d1b2", "#22C55E", "#3B82F6", "#A855F7"][
                   Math.floor(Math.random() * 6)
                 ],
               }}

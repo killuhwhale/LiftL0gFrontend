@@ -70,7 +70,7 @@ export default function Comparison() {
   return (
     <section id="pricing-comparison" className="py-24 relative">
       {/* Section glow */}
-      <div className="absolute inset-0 bg-gradient-radial from-orange-500/5 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-radial from-brand-primary/5 to-transparent" />
       
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         <AnimatedSection className="text-center mb-16">
@@ -90,26 +90,26 @@ export default function Comparison() {
               <div
                 className={`relative rounded-2xl border p-8 h-full flex flex-col ${
                   tier.highlight
-                    ? "border-orange-500/50 glow-orange"
+                    ? "border-brand-primary/50 glow-primary"
                     : "border-brand-border"
                 }`}
                 style={{
                   background: tier.highlight
-                    ? "linear-gradient(145deg, #1A1A2E, #111118)"
-                    : "linear-gradient(135deg, #111118, #0F0F15)",
+                    ? "linear-gradient(145deg, #1e293b, #0f172a)"
+                    : "linear-gradient(135deg, #0f172a, #0F0F15)",
                 }}
               >
                 {tier.badge && (
                   <div className="absolute -top-3.5 left-1/2 -translate-x-1/2">
                     <span className="px-4 py-1 rounded-full text-xs font-bold tracking-widest uppercase"
-                      style={{ background: "linear-gradient(135deg, #F97316, #FB923C)", color: "white" }}>
+                      style={{ background: "linear-gradient(135deg, #005aff, #38bdf8)", color: "white" }}>
                       {tier.badge}
                     </span>
                   </div>
                 )}
 
                 <div className="mb-6">
-                  <h3 className={`text-xl font-bold mb-1 ${tier.highlight ? "text-orange-400" : "text-slate-200"}`}>
+                  <h3 className={`text-xl font-bold mb-1 ${tier.highlight ? "text-brand-sky" : "text-slate-200"}`}>
                     {tier.name}
                   </h3>
                   <p className="text-slate-500 text-sm mb-4">{tier.description}</p>
@@ -123,7 +123,7 @@ export default function Comparison() {
                   {tier.features.map((feature) => (
                     <li key={feature.label} className="flex items-center gap-3">
                       {feature.included ? (
-                        <Check className={`w-4 h-4 shrink-0 ${tier.highlight ? "text-orange-400" : "text-green-400"}`} />
+                        <Check className={`w-4 h-4 shrink-0 ${tier.highlight ? "text-brand-sky" : "text-green-400"}`} />
                       ) : (
                         <X className="w-4 h-4 shrink-0 text-slate-600" />
                       )}

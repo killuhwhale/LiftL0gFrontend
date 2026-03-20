@@ -10,14 +10,14 @@ export default function Hero() {
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16">
       {/* Background effects */}
       <div className="absolute inset-0 bg-hero-glow" />
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full bg-orange-500/5 blur-3xl animate-pulse-slow" />
-      <div className="absolute bottom-1/4 right-1/4 w-64 h-64 rounded-full bg-amber-500/5 blur-3xl animate-pulse-slow" style={{ animationDelay: "2s" }} />
+      <div className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full bg-brand-primary/5 blur-3xl animate-pulse-slow" />
+      <div className="absolute bottom-1/4 right-1/4 w-64 h-64 rounded-full bg-brand-teal/5 blur-3xl animate-pulse-slow" style={{ animationDelay: "2s" }} />
       
       {/* Grid pattern */}
       <div
         className="absolute inset-0 opacity-[0.03]"
         style={{
-          backgroundImage: `linear-gradient(rgba(249,115,22,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(249,115,22,0.5) 1px, transparent 1px)`,
+          backgroundImage: `linear-gradient(rgba(0,90,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(0,90,255,0.5) 1px, transparent 1px)`,
           backgroundSize: "60px 60px",
         }}
       />
@@ -90,7 +90,7 @@ export default function Hero() {
               <div className="flex items-center gap-2">
                 <div className="flex">
                   {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="w-4 h-4 fill-orange-400 text-orange-400" />
+                    <Star key={i} className="w-4 h-4 fill-brand-sky text-brand-sky" />
                   ))}
                 </div>
                 <span className="text-sm text-slate-400">4.8 App Store</span>
@@ -129,7 +129,7 @@ function PhoneMockup() {
   return (
     <div className="relative">
       {/* Glow behind phone */}
-      <div className="absolute inset-0 bg-orange-500/20 blur-3xl rounded-full scale-75" />
+      <div className="absolute inset-0 bg-brand-primary/20 blur-3xl rounded-full scale-75" />
       
       {/* Phone frame */}
       <motion.div
@@ -137,8 +137,8 @@ function PhoneMockup() {
         transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
         className="relative w-72 rounded-[2.5rem] border-2 border-brand-border overflow-hidden"
         style={{
-          background: "linear-gradient(145deg, #111118, #1A1A2E)",
-          boxShadow: "0 0 60px rgba(249,115,22,0.2), 0 40px 80px rgba(0,0,0,0.5)",
+          background: "linear-gradient(145deg, #0f172a, #1e293b)",
+          boxShadow: "0 0 60px rgba(0,90,255,0.2), 0 40px 80px rgba(0,0,0,0.5)",
         }}
       >
         {/* Status bar */}
@@ -148,7 +148,7 @@ function PhoneMockup() {
           <div className="flex gap-1">
             <div className="w-1 h-3 bg-slate-500 rounded-sm" />
             <div className="w-1 h-4 bg-slate-400 rounded-sm" />
-            <div className="w-1 h-5 bg-orange-400 rounded-sm" />
+            <div className="w-1 h-5 bg-brand-sky rounded-sm" />
           </div>
         </div>
 
@@ -159,7 +159,7 @@ function PhoneMockup() {
             <p className="text-white font-bold">Push Day 💪</p>
           </div>
           <div className="px-3 py-1 rounded-full text-xs font-semibold"
-            style={{ background: "rgba(249,115,22,0.2)", color: "#FB923C" }}>
+            style={{ background: "rgba(0,90,255,0.2)", color: "#38bdf8" }}>
             LIVE
           </div>
         </div>
@@ -181,7 +181,7 @@ function PhoneMockup() {
               </div>
               {w.pr && (
                 <span className="text-xs font-bold px-2 py-0.5 rounded-full"
-                  style={{ background: "rgba(249,115,22,0.2)", color: "#F97316" }}>
+                  style={{ background: "rgba(0,90,255,0.2)", color: "#005aff" }}>
                   PR 🔥
                 </span>
               )}
@@ -201,7 +201,7 @@ function PhoneMockup() {
               animate={{ width: "75%" }}
               transition={{ duration: 1.5, delay: 1 }}
               className="h-full rounded-full"
-              style={{ background: "linear-gradient(90deg, #F97316, #FB923C)" }}
+              style={{ background: "linear-gradient(90deg, #005aff, #38bdf8)" }}
             />
           </div>
         </div>
@@ -219,8 +219,8 @@ function PhoneMockup() {
                 className="flex-1 rounded-t-sm"
                 style={{
                   background: i === 11
-                    ? "linear-gradient(180deg, #F97316, #FB923C)"
-                    : "rgba(249,115,22,0.3)",
+                    ? "linear-gradient(180deg, #005aff, #38bdf8)"
+                    : "rgba(0,90,255,0.3)",
                 }}
               />
             ))}
@@ -249,7 +249,7 @@ function PhoneMockup() {
         className="absolute -left-4 bottom-1/3 card px-3 py-2 text-xs"
       >
         <div className="text-slate-400">Volume</div>
-        <div className="text-orange-400 font-bold">+23% this month</div>
+        <div className="text-brand-sky font-bold">+23% this month</div>
       </motion.div>
     </div>
   );

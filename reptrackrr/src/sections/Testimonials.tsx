@@ -7,7 +7,7 @@ const testimonials = [
     name: "Marcus T.",
     role: "Powerlifter · 3 years",
     initials: "MT",
-    color: "from-orange-500 to-red-500",
+    color: "from-brand-primary to-red-500",
     text: "I've tried every app out there. RepTrackrr is the first one that actually shows me my progress in a way that makes me want to push harder. The strength charts are addictive.",
     rating: 5,
   },
@@ -32,7 +32,7 @@ const testimonials = [
 export default function Testimonials() {
   return (
     <section className="py-24 relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-radial from-orange-500/3 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-radial from-brand-primary/3 to-transparent" />
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         <AnimatedSection className="text-center mb-16">
@@ -56,7 +56,7 @@ export default function Testimonials() {
               {/* Stars */}
               <div className="flex gap-1 mb-4">
                 {[...Array(t.rating)].map((_, j) => (
-                  <Star key={j} className="w-4 h-4 fill-orange-400 text-orange-400" />
+                  <Star key={j} className="w-4 h-4 fill-brand-sky text-brand-sky" />
                 ))}
               </div>
 

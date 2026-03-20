@@ -12,8 +12,8 @@ export default function NotFound() {
         className="max-w-md"
       >
         <div className="text-8xl font-black gradient-text mb-6">404</div>
-        <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-orange-500/20 to-amber-500/20 border border-orange-500/30 flex items-center justify-center mx-auto mb-6">
-          <Dumbbell className="w-8 h-8 text-orange-400" />
+        <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-primary/20 to-brand-teal/20 border border-brand-primary/30 flex items-center justify-center mx-auto mb-6">
+          <Dumbbell className="w-8 h-8 text-brand-sky" />
         </div>
         <h1 className="text-2xl font-bold text-white mb-3">Page not found</h1>
         <p className="text-slate-400 mb-8">

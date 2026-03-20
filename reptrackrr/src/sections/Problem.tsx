@@ -54,18 +54,18 @@ export default function Problem() {
           </AnimatedSection>
 
           {/* Solutions */}
-          <AnimatedSection direction="right" className="rounded-2xl border border-orange-500/30 p-8" style={{ background: "linear-gradient(135deg, rgba(249,115,22,0.05), rgba(26,26,46,0.8))" }}>
+          <AnimatedSection direction="right" className="rounded-2xl border border-brand-primary/30 p-8" style={{ background: "linear-gradient(135deg, rgba(0,90,255,0.05), rgba(30,41,59,0.8))" }}>
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-10 h-10 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center">
-                <CheckCircle2 className="w-5 h-5 text-orange-400" />
+              <div className="w-10 h-10 rounded-xl bg-brand-primary/10 border border-brand-primary/20 flex items-center justify-center">
+                <CheckCircle2 className="w-5 h-5 text-brand-sky" />
               </div>
               <h3 className="text-xl font-bold text-white">RepTrackrr</h3>
             </div>
             <ul className="space-y-4">
               {solutions.map((solution, i) => (
                 <li key={i} className="flex items-start gap-3">
-                  <div className="w-5 h-5 rounded-full bg-orange-500/20 flex items-center justify-center shrink-0 mt-0.5">
-                    <CheckCircle2 className="w-3 h-3 text-orange-400" />
+                  <div className="w-5 h-5 rounded-full bg-brand-primary/20 flex items-center justify-center shrink-0 mt-0.5">
+                    <CheckCircle2 className="w-3 h-3 text-brand-sky" />
                   </div>
                   <span className="text-slate-200 text-sm">{solution}</span>
                 </li>

@@ -9,17 +9,17 @@ export default function Download() {
         <div
           className="rounded-3xl p-10 sm:p-16 relative overflow-hidden text-center"
           style={{
-            background: "linear-gradient(135deg, #1A1A2E, #111118)",
-            border: "1px solid rgba(249,115,22,0.2)",
+            background: "linear-gradient(135deg, #1e293b, #0f172a)",
+            border: "1px solid rgba(0,90,255,0.2)",
           }}
         >
           {/* Background glow */}
-          <div className="absolute inset-0 bg-orange-glow opacity-50" />
+          <div className="absolute inset-0 bg-teal-glow opacity-50" />
 
           <AnimatedSection className="relative">
             <div className="flex justify-center mb-6">
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-orange-500 to-amber-400 flex items-center justify-center shadow-lg"
-                style={{ boxShadow: "0 0 40px rgba(249,115,22,0.4)" }}>
+              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-primary to-brand-teal flex items-center justify-center shadow-lg"
+                style={{ boxShadow: "0 0 40px rgba(0,90,255,0.5)" }}>
                 <Smartphone className="w-8 h-8 text-white" />
               </div>
             </div>

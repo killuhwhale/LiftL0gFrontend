@@ -19,9 +19,9 @@ const steps = [
     title: "Log your workouts",
     description:
       "Add exercises, sets, reps, and weights as you go. Takes less time than resting between sets.",
-    color: "text-orange-400",
-    bg: "bg-orange-500/10",
-    border: "border-orange-500/20",
+    color: "text-brand-sky",
+    bg: "bg-brand-primary/10",
+    border: "border-brand-primary/20",
   },
   {
     number: "03",
@@ -78,11 +78,11 @@ export default function HowItWorks() {
                 {/* Connector dot for desktop */}
                 {i < steps.length - 1 && (
                   <div className="absolute top-8 -right-3 w-6 h-6 rounded-full border-2 border-brand-border bg-brand-dark hidden lg:flex items-center justify-center z-10">
-                    <div className="w-2 h-2 rounded-full bg-orange-500/50" />
+                    <div className="w-2 h-2 rounded-full bg-brand-primary/50" />
                   </div>
                 )}
 
-                <div className="card p-6 h-full group hover:border-orange-500/20 transition-colors duration-300">
+                <div className="card p-6 h-full group hover:border-brand-primary/20 transition-colors duration-300">
                   {/* Step number */}
                   <div className="flex items-center justify-between mb-4">
                     <span className="text-4xl font-black text-brand-border select-none">

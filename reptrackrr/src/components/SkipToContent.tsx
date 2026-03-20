@@ -9,7 +9,7 @@ export default function SkipToContent() {
       href="#main-content"
       className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200]
                  focus:px-4 focus:py-2 focus:rounded-lg focus:text-sm focus:font-semibold
-                 focus:text-white focus:bg-orange-500 focus:shadow-lg focus:outline-none"
+                 focus:text-white focus:bg-brand-primary focus:shadow-lg focus:outline-none"
     >
       Skip to main content
     </a>

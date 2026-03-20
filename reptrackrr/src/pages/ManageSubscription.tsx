@@ -76,8 +76,8 @@ export default function ManageSubscription() {
 
         {/* Header */}
         <AnimatedSection className="text-center mb-10">
-          <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-orange-500/20 to-amber-500/20 border border-orange-500/30 flex items-center justify-center mx-auto mb-6">
-            <CreditCard className="w-8 h-8 text-orange-400" aria-hidden />
+          <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-primary/20 to-brand-teal/20 border border-brand-primary/30 flex items-center justify-center mx-auto mb-6">
+            <CreditCard className="w-8 h-8 text-brand-sky" aria-hidden />
           </div>
           <h1 className="text-3xl sm:text-4xl font-black text-white mb-3">
             Manage Subscription
@@ -106,7 +106,7 @@ export default function ManageSubscription() {
                     You're being redirected to Stripe's secure billing portal.
                   </p>
                   <div className="flex justify-center">
-                    <RefreshCw className="w-5 h-5 text-orange-400 animate-spin" aria-label="Loading" />
+                    <RefreshCw className="w-5 h-5 text-brand-sky animate-spin" aria-label="Loading" />
                   </div>
                 </motion.div>
               ) : (
@@ -142,7 +142,7 @@ export default function ManageSubscription() {
                                     focus:outline-none focus:ring-2 transition-all text-sm
                                     ${emailError
                                       ? "border-red-500/50 focus:ring-red-500/30"
-                                      : "border-brand-border focus:border-orange-500/50 focus:ring-orange-500/30"
+                                      : "border-brand-border focus:border-brand-primary/50 focus:ring-brand-primary/30"
                                     }`}
                       />
                     </div>
@@ -210,7 +210,7 @@ export default function ManageSubscription() {
             Need help?{" "}
             <a
               href="mailto:support@reptrackrr.com"
-              className="text-slate-400 hover:text-orange-400 transition-colors underline underline-offset-2"
+              className="text-slate-400 hover:text-brand-sky transition-colors underline underline-offset-2"
             >
               Contact support
             </a>

@@ -9,7 +9,7 @@ export default function Footer() {
           {/* Brand */}
           <div className="md:col-span-2">
             <div className="flex items-center gap-2 mb-4">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-orange-500 to-amber-400 flex items-center justify-center">
+              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-primary to-brand-teal flex items-center justify-center">
                 <Dumbbell className="w-4 h-4 text-white" />
               </div>
               <span className="font-bold text-lg text-white">
@@ -20,13 +20,13 @@ export default function Footer() {
               The no-BS workout tracker that shows you exactly how hard you work — and proves you're getting stronger.
             </p>
             <div className="flex items-center gap-3 mt-4">
-              <a href="#" className="text-slate-500 hover:text-orange-400 transition-colors">
+              <a href="#" className="text-slate-500 hover:text-brand-sky transition-colors">
                 <Twitter className="w-5 h-5" />
               </a>
-              <a href="#" className="text-slate-500 hover:text-orange-400 transition-colors">
+              <a href="#" className="text-slate-500 hover:text-brand-sky transition-colors">
                 <Instagram className="w-5 h-5" />
               </a>
-              <a href="mailto:support@reptrackrr.com" className="text-slate-500 hover:text-orange-400 transition-colors">
+              <a href="mailto:support@reptrackrr.com" className="text-slate-500 hover:text-brand-sky transition-colors">
                 <Mail className="w-5 h-5" />
               </a>
             </div>

@@ -35,9 +35,9 @@ const features = [
     title: "World-Class Plans",
     description:
       "Proven programs — 5×5, PPL, GZCLP, and more — built by coaches and backed by science. Just follow the plan.",
-    color: "text-orange-400",
-    bg: "bg-orange-500/10",
-    border: "border-orange-500/20",
+    color: "text-brand-sky",
+    bg: "bg-brand-primary/10",
+    border: "border-brand-primary/20",
     premium: true,
   },
   {
@@ -66,7 +66,7 @@ const features = [
     description:
       "No banners, no pop-ups, no distractions mid-set. Premium is ad-free for life — because your focus matters.",
     color: "text-amber-400",
-    bg: "bg-amber-500/10",
+    bg: "bg-brand-teal/10",
     border: "border-amber-500/20",
     premium: true,
   },
@@ -110,7 +110,7 @@ export default function Features() {
                   <h3 className="text-lg font-bold text-white">{feature.title}</h3>
                   {feature.premium && (
                     <span className="ml-2 mt-0.5 text-xs px-2 py-0.5 rounded-full font-semibold shrink-0"
-                      style={{ background: "rgba(249,115,22,0.15)", color: "#FB923C" }}>
+                      style={{ background: "rgba(0,90,255,0.15)", color: "#38bdf8" }}>
                       Premium
                     </span>
                   )}

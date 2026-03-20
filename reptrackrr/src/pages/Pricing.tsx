@@ -103,18 +103,18 @@ export default function Pricing() {
           <motion.div
             whileHover={{ scale: 1.01 }}
             transition={{ type: "spring", stiffness: 300, damping: 25 }}
-            className="rounded-3xl border border-orange-500/40 p-8 glow-orange relative"
-            style={{ background: "linear-gradient(145deg, #1A1A2E, #111118)" }}
+            className="rounded-3xl border border-brand-primary/40 p-8 glow-primary relative"
+            style={{ background: "linear-gradient(145deg, #1e293b, #0f172a)" }}
           >
             <div className="absolute -top-4 left-1/2 -translate-x-1/2">
               <span className="px-5 py-1.5 rounded-full text-sm font-bold"
-                style={{ background: "linear-gradient(135deg, #F97316, #FB923C)", color: "white" }}>
+                style={{ background: "linear-gradient(135deg, #005aff, #38bdf8)", color: "white" }}>
                 ⚡ MOST POPULAR
               </span>
             </div>
 
             <div className="text-center mb-8 pt-2">
-              <p className="text-orange-400 font-semibold mb-2">Premium Membership</p>
+              <p className="text-brand-sky font-semibold mb-2">Premium Membership</p>
               <div className="flex items-baseline justify-center gap-2">
                 <span className="text-6xl font-black text-white">{APP_CONFIG.price}</span>
                 <span className="text-slate-400">/month</span>
@@ -133,7 +133,7 @@ export default function Pricing() {
                 { label: "Priority support" },
               ].map((item, i) => (
                 <li key={i} className={`flex items-center gap-3 ${item.header ? "" : ""}`}>
-                  {!item.header && <Check className="w-4 h-4 text-orange-400 shrink-0" />}
+                  {!item.header && <Check className="w-4 h-4 text-brand-sky shrink-0" />}
                   <span className={item.header ? "text-slate-500 text-sm font-medium" : "text-slate-200 text-sm"}>
                     {item.label}
                   </span>
@@ -170,7 +170,7 @@ export default function Pricing() {
             { icon: Check, text: "Instant activation" },
           ].map(({ icon: Icon, text }) => (
             <div key={text} className="flex items-center gap-2 text-slate-400">
-              <Icon className="w-4 h-4 text-orange-400" aria-hidden />
+              <Icon className="w-4 h-4 text-brand-sky" aria-hidden />
               <span className="text-sm">{text}</span>
             </div>
           ))}
@@ -183,7 +183,7 @@ export default function Pricing() {
             <div className="grid grid-cols-3 bg-brand-navy p-4 text-xs font-semibold uppercase tracking-widest text-slate-400 border-b border-brand-border">
               <span>Feature</span>
               <span className="text-center">Free</span>
-              <span className="text-center text-orange-400">Premium</span>
+              <span className="text-center text-brand-sky">Premium</span>
             </div>
             {features.map((f, i) => (
               <div
@@ -205,10 +205,10 @@ export default function Pricing() {
                 <span className="text-center">
                   {typeof f.premium === "boolean" ? (
                     f.premium
-                      ? <Check className="w-4 h-4 text-orange-400 mx-auto" />
+                      ? <Check className="w-4 h-4 text-brand-sky mx-auto" />
                       : <X className="w-4 h-4 text-slate-600 mx-auto" />
                   ) : (
-                    <span className="text-orange-400 text-sm font-medium">{f.premium}</span>
+                    <span className="text-brand-sky text-sm font-medium">{f.premium}</span>
                   )}
                 </span>
               </div>
@@ -225,12 +225,12 @@ export default function Pricing() {
               return (
                 <div
                   key={i}
-                  className={`card overflow-hidden transition-colors duration-200 ${isOpen ? "border-orange-500/30" : ""}`}
+                  className={`card overflow-hidden transition-colors duration-200 ${isOpen ? "border-brand-primary/30" : ""}`}
                   role="listitem"
                 >
                   <button
                     onClick={() => setOpenFaq(isOpen ? null : i)}
-                    className="w-full flex items-center justify-between p-5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-inset rounded-2xl"
+                    className="w-full flex items-center justify-between p-5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-inset rounded-2xl"
                     aria-expanded={isOpen}
                     aria-controls={`faq-${i}`}
                     id={`faq-btn-${i}`}
@@ -240,7 +240,7 @@ export default function Pricing() {
                       animate={{ rotate: isOpen ? 180 : 0 }}
                       transition={{ duration: 0.2 }}
                     >
-                      <ChevronDown className={`w-4 h-4 shrink-0 ${isOpen ? "text-orange-400" : "text-slate-500"}`} />
+                      <ChevronDown className={`w-4 h-4 shrink-0 ${isOpen ? "text-brand-sky" : "text-slate-500"}`} />
                     </motion.div>
                   </button>
                   <AnimatePresence initial={false}>

@@ -8,7 +8,7 @@ export default function Privacy() {
           <p className="text-slate-500 text-sm">Last updated: January 2025</p>
         </div>
 
-        <div className="prose prose-invert prose-orange max-w-none space-y-8">
+        <div className="prose prose-invert prose-sky max-w-none space-y-8">
           {[
             {
               title: "1. Information We Collect",
