@@ -68,7 +68,8 @@
     backdrop-filter: blur(8px);
   }
   .btn-ghost:hover {
-    @apply border-brand-sky text-brand-sky;
+    border-color: #38bdf8;   /* brand-sky */
+    color: #38bdf8;          /* brand-sky */
     background: rgba(0, 90, 255, 0.06);
   }
 
