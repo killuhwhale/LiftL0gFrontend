@@ -13,7 +13,7 @@ The sticky top navigation bar. Behavior:
 
 - **Transparent on load** — blends into the hero gradient
 - **Glass effect on scroll** — `backdrop-filter: blur` activates once user scrolls 20px
-- **Logo** — Dumbbell icon + "RepTrackrr" wordmark with gradient on the second word
+- **Logo** — Dumbbell icon + "LiftL0g" wordmark with gradient on the second word
 - **Desktop nav** — text links: Features, Pricing, Manage Subscription
 - **Mobile** — hamburger menu collapses into a slide-down drawer
 - **CTA** — "Get Premium" orange button always visible, routes to `/pricing`

@@ -28,9 +28,13 @@ export default function Success() {
       }
 
       try {
+        const token = localStorage.getItem("liftl0g_access");
         const res = await axios.get(
-          `${STRIPE_CONFIG.backendUrl}/api/v1/stripe/session-status/`,
-          { params: { session_id: sessionId } }
+          `${STRIPE_CONFIG.backendUrl}/api/v1/hooks/session_status/`,
+          {
+            params: { session_id: sessionId },
+            headers: { Authorization: `Bearer ${token}` },
+          }
         );
         const { status, customer_email } = res.data;
 
@@ -83,7 +87,7 @@ export default function Success() {
             <a href={APP_CONFIG.appStoreUrl} target="_blank" rel="noopener noreferrer" className="btn-primary">
               Open App
             </a>
-            <a href="mailto:support@reptrackrr.com" className="btn-ghost">
+            <a href="mailto:support@liftl0g.com" className="btn-ghost">
               Contact Support
             </a>
           </div>

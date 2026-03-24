@@ -29,7 +29,7 @@ export default function Download() {
               <span className="gradient-text">Upgrade when you're ready.</span>
             </h2>
             <p className="text-slate-400 text-lg max-w-xl mx-auto mb-10">
-              Download RepTrackrr now on iOS or Android. No credit card required.
+              Download LiftL0g now on iOS or Android. No credit card required.
               Upgrade to Premium whenever you want to unlock everything.
             </p>
 

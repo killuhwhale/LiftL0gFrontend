@@ -1,6 +1,6 @@
 # src/ — Source Root
 
-The entire RepTrackrr frontend lives here. It's a single-page React app built with Vite and TypeScript.
+The entire LiftL0g frontend lives here. It's a single-page React app built with Vite and TypeScript.
 
 ## How It's Organized
 

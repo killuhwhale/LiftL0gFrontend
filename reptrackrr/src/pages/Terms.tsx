@@ -12,15 +12,15 @@ export default function Terms() {
           {[
             {
               title: "1. Acceptance of Terms",
-              content: `By downloading, installing, or using RepTrackrr ("the App"), you agree to be bound by these Terms of Service. If you do not agree to these terms, do not use the App.`,
+              content: `By downloading, installing, or using LiftL0g ("the App"), you agree to be bound by these Terms of Service. If you do not agree to these terms, do not use the App.`,
             },
             {
               title: "2. Description of Service",
-              content: `RepTrackrr is a fitness tracking application that allows users to log workouts, track progress, access training plans, and manage gym classes. The App is available in a free tier and a paid Premium tier.`,
+              content: `LiftL0g is a fitness tracking application that allows users to log workouts, track progress, access training plans, and manage gym classes. The App is available in a free tier and a paid Premium tier.`,
             },
             {
               title: "3. Account Registration",
-              content: `You must create an account to use RepTrackrr. You are responsible for:
+              content: `You must create an account to use LiftL0g. You are responsible for:
 
 • Providing accurate account information
 • Maintaining the security of your password
@@ -31,13 +31,13 @@ You may not create accounts for others or use another person's account without p
             },
             {
               title: "4. Premium Subscription",
-              content: `RepTrackrr Premium is a paid subscription service.
+              content: `LiftL0g Premium is a paid subscription service.
 
 **Billing:** Premium subscriptions are billed monthly or as otherwise specified at the time of purchase. By subscribing, you authorize us (via Stripe) to charge your payment method on a recurring basis.
 
 **Cancellation:** You may cancel your subscription at any time via the Stripe Customer Portal accessible from our website or by contacting support. Cancellation takes effect at the end of your current billing period — you retain Premium access until then.
 
-**Refunds:** We do not offer refunds for partial subscription periods. If you believe you were charged in error, contact support@reptrackrr.com within 14 days.
+**Refunds:** We do not offer refunds for partial subscription periods. If you believe you were charged in error, contact support@liftl0g.com within 14 days.
 
 **Price Changes:** We may change subscription prices with 30 days' notice. Continued use after the change constitutes acceptance.`,
             },
@@ -66,7 +66,7 @@ These limits may change over time.`,
             },
             {
               title: "7. Intellectual Property",
-              content: `RepTrackrr and its content, features, and functionality are owned by us and protected by copyright, trademark, and other intellectual property laws. You may not copy, modify, distribute, or create derivative works without our express written permission.
+              content: `LiftL0g and its content, features, and functionality are owned by us and protected by copyright, trademark, and other intellectual property laws. You may not copy, modify, distribute, or create derivative works without our express written permission.
 
 Your workout data belongs to you. We grant you the right to export your data at any time.`,
             },
@@ -74,7 +74,7 @@ Your workout data belongs to you. We grant you the right to export your data at 
               title: "8. Disclaimer of Warranties",
               content: `THE APP IS PROVIDED "AS IS" WITHOUT WARRANTIES OF ANY KIND. WE DO NOT WARRANT THAT THE APP WILL BE UNINTERRUPTED, ERROR-FREE, OR FREE OF VIRUSES.
 
-RepTrackrr is a tool, not a medical device. Consult a physician before starting any exercise program. We are not responsible for any injuries that result from use of the App.`,
+LiftL0g is a tool, not a medical device. Consult a physician before starting any exercise program. We are not responsible for any injuries that result from use of the App.`,
             },
             {
               title: "9. Limitation of Liability",
@@ -88,7 +88,7 @@ Our total liability to you for any claims arising from your use of the App shall
             },
             {
               title: "11. Contact",
-              content: `Questions about these Terms? Contact us at:\n\n📧 support@reptrackrr.com`,
+              content: `Questions about these Terms? Contact us at:\n\n📧 support@liftl0g.com`,
             },
           ].map((section) => (
             <section key={section.title}>

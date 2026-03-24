@@ -1,5 +1,5 @@
 /**
- * RepTrackrr Brand Colors
+ * LiftL0g Brand Colors
  *
  * Sourced directly from ~/ws_py/LiftL0g/app/_layout.tsx — DarkTheme palette.
  * This ensures the sales site visually matches the mobile app.

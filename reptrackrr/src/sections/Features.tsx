@@ -77,7 +77,7 @@ export default function Features() {
     <section id="features" className="py-24 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <AnimatedSection className="text-center mb-16">
-          <span className="section-label mb-4">Why RepTrackrr</span>
+          <span className="section-label mb-4">Why LiftL0g</span>
           <h2 className="text-4xl sm:text-5xl font-black text-white mb-4 mt-6">
             Everything you need.
             <br />

@@ -8,7 +8,7 @@ const testimonials = [
     role: "Powerlifter · 3 years",
     initials: "MT",
     color: "from-brand-primary to-red-500",
-    text: "I've tried every app out there. RepTrackrr is the first one that actually shows me my progress in a way that makes me want to push harder. The strength charts are addictive.",
+    text: "I've tried every app out there. LiftL0g is the first one that actually shows me my progress in a way that makes me want to push harder. The strength charts are addictive.",
     rating: 5,
   },
   {

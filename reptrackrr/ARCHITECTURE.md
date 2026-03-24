@@ -1,15 +1,15 @@
-# RepTrackrr Frontend — Architecture
+# LiftL0g Frontend — Architecture
 
 ## What This Is
 
-The marketing and membership website for the RepTrackrr fitness app.
+The marketing and membership website for the LiftL0g fitness app.
 It's a static React SPA that does two things:
 
 1. **Converts visitors** — landing page, feature showcase, pricing, Stripe checkout
 2. **Serves subscribers** — subscription management via Stripe Customer Portal
 
 It is intentionally separate from the mobile app's backend (`ffbackend`) — this
-site has its own dedicated Django API (`reptrackrr-backend`) that handles
+site has its own dedicated Django API (`liftl0g-backend`) that handles
 web-specific concerns like Stripe Checkout and the Customer Portal.
 
 ---
@@ -32,7 +32,7 @@ web-specific concerns like Stripe Checkout and the Customer Portal.
 ## Project Structure
 
 ```
-reptrackrr/
+liftl0g/
 ├── public/
 │   └── favicon.svg              — Orange "R" icon SVG
 │
@@ -170,7 +170,7 @@ location / {
 }
 ```
 
-See `../reptrackrr-backend/README.md` for the full Nginx + DigitalOcean setup guide.
+See `../liftl0g-backend/README.md` for the full Nginx + DigitalOcean setup guide.
 
 ---
 
@@ -178,7 +178,7 @@ See `../reptrackrr-backend/README.md` for the full Nginx + DigitalOcean setup gu
 
 | Project | Path | Purpose |
 |---|---|---|
-| This frontend | `~/ws_js/reptrackrr` | Marketing site + web membership |
-| Web API backend | `~/ws_js/reptrackrr-backend` | Django API for this site |
+| This frontend | `~/ws_js/liftl0g` | Marketing site + web membership |
+| Web API backend | `~/ws_js/liftl0g-backend` | Django API for this site |
 | Mobile app | `~/ws_py/LiftL0g` | React Native / Expo mobile app |
 | App backend | `~/ws_py/ffbackend` | Django API for the mobile app |

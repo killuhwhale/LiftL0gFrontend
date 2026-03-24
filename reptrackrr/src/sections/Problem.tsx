@@ -59,7 +59,7 @@ export default function Problem() {
               <div className="w-10 h-10 rounded-xl bg-brand-primary/10 border border-brand-primary/20 flex items-center justify-center">
                 <CheckCircle2 className="w-5 h-5 text-brand-sky" />
               </div>
-              <h3 className="text-xl font-bold text-white">RepTrackrr</h3>
+              <h3 className="text-xl font-bold text-white">LiftL0g</h3>
             </div>
             <ul className="space-y-4">
               {solutions.map((solution, i) => (

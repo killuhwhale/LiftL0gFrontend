@@ -5,6 +5,9 @@ import { motion, AnimatePresence } from "framer-motion";
 import AnimatedSection from "../components/AnimatedSection";
 import { STRIPE_CONFIG, APP_CONFIG } from "../config/stripe";
 import { useToast } from "../components/Toast";
+import { useAuth } from "../context/AuthContext";
+import { useNavigate } from "react-router-dom";
+import { saveReturnTo } from "../utils/authRedirect";
 import axios from "axios";
 
 const features = [
@@ -22,7 +25,7 @@ const features = [
 const faqs = [
   {
     q: "How does billing work?",
-    a: "RepTrackrr Premium is a monthly subscription billed through Stripe. You're charged once per month on your signup date. Cancel anytime from the Manage Subscription page — you keep access until the end of your billing period.",
+    a: "LiftL0g Premium is a monthly subscription billed through Stripe. You're charged once per month on your signup date. Cancel anytime from the Manage Subscription page — you keep access until the end of your billing period.",
   },
   {
     q: "Can I cancel at any time?",
@@ -30,7 +33,7 @@ const faqs = [
   },
   {
     q: "Does this work on both iOS and Android?",
-    a: "Yes. RepTrackrr is available on the App Store and Google Play. One Premium subscription works across all your devices.",
+    a: "Yes. LiftL0g is available on the App Store and Google Play. One Premium subscription works across all your devices.",
   },
   {
     q: "What payment methods are accepted?",
@@ -46,18 +49,28 @@ export default function Pricing() {
   const [loading, setLoading] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const { error: toastError } = useToast();
+  const { isPremium, isLoggedIn, user } = useAuth();
+  const navigate = useNavigate();
 
   const handleCheckout = async () => {
+    if (!isLoggedIn) {
+      saveReturnTo(window.location.pathname);
+      navigate("/sign-in");
+      return;
+    }
     setLoading(true);
 
     try {
+      const token = localStorage.getItem("liftl0g_access");
       const response = await axios.post(
-        `${STRIPE_CONFIG.backendUrl}/api/v1/stripe/create-checkout/`,
+        `${STRIPE_CONFIG.backendUrl}/api/v1/hooks/create_checkout/`,
         {
           price_id: STRIPE_CONFIG.priceId,
           success_url: `${window.location.origin}/success`,
           cancel_url: `${window.location.origin}/pricing`,
-        }
+          ...(user?.email ? { email: user.email } : {}),
+        },
+        { headers: { Authorization: `Bearer ${token}` } }
       );
 
       const { url, session_id } = response.data;
@@ -141,24 +154,39 @@ export default function Pricing() {
               ))}
             </ul>
 
-            <button
-              onClick={handleCheckout}
-              disabled={loading}
-              className="btn-primary w-full text-base py-4 disabled:opacity-60 disabled:cursor-not-allowed"
-              aria-busy={loading}
-            >
-              {loading ? (
-                <span className="flex items-center justify-center gap-2">
-                  <RefreshCw className="w-4 h-4 animate-spin" aria-hidden />
-                  Redirecting to Stripe...
-                </span>
-              ) : (
-                <span className="flex items-center justify-center gap-2">
-                  <Zap className="w-4 h-4" aria-hidden />
-                  Get Premium Now
-                </span>
-              )}
-            </button>
+            {isPremium ? (
+              <div className="space-y-3">
+                <div className="flex items-center justify-center gap-2 py-4 rounded-xl border border-green-500/30 bg-green-500/10">
+                  <Check className="w-5 h-5 text-green-400" aria-hidden />
+                  <span className="text-green-400 font-semibold">You're already on Premium</span>
+                </div>
+                <button
+                  onClick={() => navigate("/manage-subscription")}
+                  className="btn-ghost w-full text-base py-3"
+                >
+                  Manage Your Plan
+                </button>
+              </div>
+            ) : (
+              <button
+                onClick={handleCheckout}
+                disabled={loading}
+                className="btn-primary w-full text-base py-4 disabled:opacity-60 disabled:cursor-not-allowed"
+                aria-busy={loading}
+              >
+                {loading ? (
+                  <span className="flex items-center justify-center gap-2">
+                    <RefreshCw className="w-4 h-4 animate-spin" aria-hidden />
+                    Redirecting to Stripe...
+                  </span>
+                ) : (
+                  <span className="flex items-center justify-center gap-2">
+                    <Zap className="w-4 h-4" aria-hidden />
+                    Get Premium Now
+                  </span>
+                )}
+              </button>
+            )}
           </motion.div>
         </AnimatedSection>
 

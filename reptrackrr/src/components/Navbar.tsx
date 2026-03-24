@@ -2,12 +2,7 @@ import { useState, useEffect, useId } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Dumbbell } from "lucide-react";
-
-const navLinks = [
-  { label: "Features", href: "/#features" },
-  { label: "Pricing", href: "/pricing" },
-  { label: "Manage Subscription", href: "/manage-subscription" },
-];
+import { useAuth } from "../context/AuthContext";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -15,6 +10,7 @@ export default function Navbar() {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const menuId = useId();
+  const { isLoggedIn, isPremium, logout } = useAuth();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -22,16 +18,27 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Close menu on route change
   useEffect(() => { setMenuOpen(false); }, [pathname]);
 
-  // Close menu on Escape
   useEffect(() => {
     if (!menuOpen) return;
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setMenuOpen(false); };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, [menuOpen]);
+
+  // Build nav links based on auth state
+  const navLinks = [
+    { label: "Features",     href: "/#features" },
+    ...(!isPremium ? [{ label: "Pricing", href: "/pricing" }] : []),
+    { label: "AI Credits",   href: "/ai-credits" },
+    { label: "Manage Plan",  href: "/manage-subscription" },
+  ];
+
+  const handleLogout = () => {
+    logout();
+    navigate("/");
+  };
 
   return (
     <header
@@ -47,13 +54,13 @@ export default function Navbar() {
           <Link
             to="/"
             className="flex items-center gap-2 group rounded-lg focus-visible:ring-2 focus-visible:ring-brand-primary focus-visible:ring-offset-2 focus-visible:ring-offset-transparent focus-visible:outline-none"
-            aria-label="RepTrackrr — home"
+            aria-label="LiftL0g — home"
           >
             <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-primary to-brand-teal flex items-center justify-center shadow-lg group-hover:shadow-brand-primary/40 transition-shadow">
               <Dumbbell className="w-4 h-4 text-white" aria-hidden />
             </div>
             <span className="font-bold text-lg text-white tracking-tight">
-              Rep<span className="gradient-text">Trackrr</span>
+              Lift<span className="gradient-text">L0g</span>
             </span>
           </Link>
 
@@ -74,17 +81,45 @@ export default function Navbar() {
                 </a>
               );
             })}
+            {isLoggedIn ? (
+              <button
+                onClick={handleLogout}
+                className="text-sm text-slate-400 hover:text-white transition-colors focus-visible:outline-none focus-visible:text-brand-sky"
+              >
+                Sign Out
+              </button>
+            ) : (
+              <a
+                href="/sign-in"
+                aria-current={pathname === "/sign-in" ? "page" : undefined}
+                className={`text-sm transition-colors hover:text-white focus-visible:outline-none focus-visible:text-brand-sky ${
+                  pathname === "/sign-in" ? "text-white" : "text-slate-400"
+                }`}
+              >
+                Sign In
+              </a>
+            )}
           </nav>
 
           {/* Desktop CTA */}
           <div className="hidden md:flex items-center">
-            <button
-              onClick={() => navigate("/pricing")}
-              className="btn-primary text-sm px-5 py-2.5"
-              aria-label="Get Premium membership"
-            >
-              Get Premium
-            </button>
+            {isPremium ? (
+              <button
+                onClick={() => navigate("/manage-subscription")}
+                className="btn-ghost text-sm px-5 py-2.5"
+                aria-label="Manage your Premium membership"
+              >
+                Manage Plan
+              </button>
+            ) : (
+              <button
+                onClick={() => navigate("/pricing")}
+                className="btn-primary text-sm px-5 py-2.5"
+                aria-label="Get Premium membership"
+              >
+                Get Premium
+              </button>
+            )}
           </div>
 
           {/* Mobile menu toggle */}
@@ -127,13 +162,39 @@ export default function Navbar() {
                   {link.label}
                 </a>
               ))}
-              <button
-                onClick={() => navigate("/pricing")}
-                className="btn-primary w-full mt-3"
-                aria-label="Get Premium membership"
-              >
-                Get Premium
-              </button>
+              {isLoggedIn ? (
+                <button
+                  onClick={() => { setMenuOpen(false); handleLogout(); }}
+                  className="block w-full text-left py-3 text-slate-300 hover:text-white transition-colors border-b border-brand-border/50 text-sm"
+                >
+                  Sign Out
+                </button>
+              ) : (
+                <a
+                  href="/sign-in"
+                  onClick={() => setMenuOpen(false)}
+                  className="block py-3 text-slate-300 hover:text-white transition-colors border-b border-brand-border/50 text-sm"
+                >
+                  Sign In
+                </a>
+              )}
+              {isPremium ? (
+                <button
+                  onClick={() => { setMenuOpen(false); navigate("/manage-subscription"); }}
+                  className="btn-ghost w-full mt-3"
+                  aria-label="Manage your Premium membership"
+                >
+                  Manage Plan
+                </button>
+              ) : (
+                <button
+                  onClick={() => { setMenuOpen(false); navigate("/pricing"); }}
+                  className="btn-primary w-full mt-3"
+                  aria-label="Get Premium membership"
+                >
+                  Get Premium
+                </button>
+              )}
             </div>
           </motion.div>
         )}

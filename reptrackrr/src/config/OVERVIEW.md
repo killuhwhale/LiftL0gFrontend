@@ -13,7 +13,7 @@ Exports two config objects read from Vite environment variables:
 {
   publishableKey: string  // Stripe pk_live_xxx (used to init Stripe.js)
   priceId: string         // The Price ID for the Premium membership product
-  backendUrl: string      // Base URL of the Django API (e.g. https://api.reptrackrr.com)
+  backendUrl: string      // Base URL of the Django API (e.g. https://api.liftl0g.com)
 }
 ```
 
@@ -23,7 +23,7 @@ Exports two config objects read from Vite environment variables:
   appStoreUrl: string     // iOS App Store link
   playStoreUrl: string    // Google Play Store link
   price: string           // Display price string (e.g. "$9.99") — purely cosmetic
-  appName: string         // "RepTrackrr"
+  appName: string         // "LiftL0g"
 }
 ```
 
@@ -35,7 +35,7 @@ Set these in `.env.local` (never commit this file):
 |---|---|---|
 | `VITE_STRIPE_PUBLISHABLE_KEY` | `pk_live_xxx` | Stripe.js init |
 | `VITE_STRIPE_PRICE_ID` | `price_xxx` | Sent to backend for checkout |
-| `VITE_BACKEND_URL` | `https://api.reptrackrr.com` | All API calls |
+| `VITE_BACKEND_URL` | `https://api.liftl0g.com` | All API calls |
 | `VITE_APP_STORE_URL` | `https://apps.apple.com/...` | Download buttons |
 | `VITE_PLAY_STORE_URL` | `https://play.google.com/...` | Download buttons |
 | `VITE_MEMBERSHIP_PRICE` | `$9.99` | Display only on pricing page |

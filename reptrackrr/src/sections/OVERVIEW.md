@@ -42,7 +42,7 @@ always on-brand, and shows *exactly* the data we want to highlight (including fa
 
 **Structure:** Two-column layout:
 - **Left (red)** — "Other apps" — list of pain points with ✕ icons
-- **Right (orange)** — "RepTrackrr" — list of solutions with ✓ icons
+- **Right (orange)** — "LiftL0g" — list of solutions with ✓ icons
 
 **Pain points highlighted:**
 - Cluttered UIs that interrupt mid-set

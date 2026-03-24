@@ -1,6 +1,6 @@
-# RepTrackrr — Landing Page
+# LiftL0g — Landing Page
 
-Marketing website for the RepTrackrr fitness tracking app. Built with React + Vite + Tailwind CSS, integrated with Stripe for membership purchases.
+Marketing website for the LiftL0g fitness tracking app. Built with React + Vite + Tailwind CSS, integrated with Stripe for membership purchases.
 
 ## Stack
 
@@ -39,7 +39,7 @@ npm run dev
 |----------|-------------|
 | `VITE_STRIPE_PUBLISHABLE_KEY` | Stripe publishable key (pk_live_xxx) |
 | `VITE_STRIPE_PRICE_ID` | Stripe Price ID for Premium membership |
-| `VITE_BACKEND_URL` | Django backend URL (e.g. https://api.reptrackrr.com) |
+| `VITE_BACKEND_URL` | Django backend URL (e.g. https://api.liftl0g.com) |
 | `VITE_APP_STORE_URL` | iOS App Store link |
 | `VITE_PLAY_STORE_URL` | Google Play Store link |
 | `VITE_MEMBERSHIP_PRICE` | Display price (e.g. $9.99) |
@@ -77,8 +77,8 @@ Deploy `dist/` to DigitalOcean App Platform, Spaces, or Droplet with Nginx.
 ```nginx
 server {
     listen 80;
-    server_name reptrackrr.com www.reptrackrr.com;
-    root /var/www/reptrackrr/dist;
+    server_name liftl0g.com www.liftl0g.com;
+    root /var/www/liftl0g/dist;
     index index.html;
 
     # SPA routing — all routes serve index.html

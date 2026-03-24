@@ -5,6 +5,7 @@ import {
 import { motion, AnimatePresence } from "framer-motion";
 import AnimatedSection from "../components/AnimatedSection";
 import { useToast } from "../components/Toast";
+import { useAuth } from "../context/AuthContext";
 import { STRIPE_CONFIG } from "../config/stripe";
 import axios from "axios";
 
@@ -17,6 +18,7 @@ export default function ManageSubscription() {
   const [emailError, setEmailError] = useState("");
   const [state, setState] = useState<State>("idle");
   const { error: toastError } = useToast();
+  const { isLoggedIn, user } = useAuth();
 
   const validateEmail = (value: string): boolean => {
     if (!value.trim()) {
@@ -31,16 +33,19 @@ export default function ManageSubscription() {
     return true;
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!validateEmail(email)) return;
-
+  const openPortal = async (emailOverride?: string) => {
     setState("loading");
-
     try {
+      const token = localStorage.getItem("liftl0g_access");
+      const resolvedEmail = emailOverride ?? user?.email ?? "";
+      const body = {
+        email: resolvedEmail,
+        return_url: `${window.location.origin}/manage-subscription`,
+      };
       const response = await axios.post(
-        `${STRIPE_CONFIG.backendUrl}/api/v1/stripe/customer-portal/`,
-        { email: email.trim().toLowerCase() }
+        `${STRIPE_CONFIG.backendUrl}/api/v1/hooks/customer_portal/`,
+        body,
+        { headers: { Authorization: `Bearer ${token}` } }
       );
 
       const { url } = response.data;
@@ -52,7 +57,6 @@ export default function ManageSubscription() {
     } catch (err: any) {
       setState("idle");
       const status = err?.response?.status;
-
       if (status === 404) {
         toastError(
           "Account not found",
@@ -64,11 +68,23 @@ export default function ManageSubscription() {
         const msg = err?.response?.data?.detail;
         toastError(
           "Something went wrong",
-          msg || "Please try again or contact support@reptrackrr.com"
+          msg || "Please try again or contact support@liftl0g.com"
         );
       }
     }
   };
+
+  const handleEmailSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!validateEmail(email)) return;
+    await openPortal(email.trim().toLowerCase());
+  };
+
+  const portalTiles = [
+    { icon: CreditCard, title: "Update Card",  desc: "Change payment method" },
+    { icon: FileText,   title: "Invoices",     desc: "Download receipts" },
+    { icon: XCircle,    title: "Cancel Plan",  desc: "Access kept till end of period" },
+  ];
 
   return (
     <div className="min-h-screen pt-24 pb-20 flex items-center justify-center">
@@ -109,10 +125,36 @@ export default function ManageSubscription() {
                     <RefreshCw className="w-5 h-5 text-brand-sky animate-spin" aria-label="Loading" />
                   </div>
                 </motion.div>
+              ) : isLoggedIn ? (
+                /* ── Logged-in: one-click, no email needed ── */
+                <motion.div key="loggedin" className="text-center space-y-4">
+                  <p className="text-slate-400 text-sm">
+                    You're signed in. Click below to open your billing portal directly.
+                  </p>
+                  <button
+                    onClick={() => openPortal()}
+                    disabled={state === "loading"}
+                    aria-busy={state === "loading"}
+                    className="btn-primary w-full py-3.5 disabled:opacity-60 disabled:cursor-not-allowed"
+                  >
+                    {state === "loading" ? (
+                      <span className="flex items-center justify-center gap-2">
+                        <RefreshCw className="w-4 h-4 animate-spin" aria-hidden />
+                        Opening portal…
+                      </span>
+                    ) : (
+                      <span className="flex items-center justify-center gap-2">
+                        Access Customer Portal
+                        <ArrowRight className="w-4 h-4" aria-hidden />
+                      </span>
+                    )}
+                  </button>
+                </motion.div>
               ) : (
+                /* ── Not logged in: ask for email ── */
                 <motion.form
                   key="form"
-                  onSubmit={handleSubmit}
+                  onSubmit={handleEmailSubmit}
                   className="space-y-5"
                   noValidate
                 >
@@ -162,7 +204,7 @@ export default function ManageSubscription() {
                         </motion.p>
                       ) : (
                         <p key="hint" id="email-hint" className="mt-1.5 text-xs text-slate-500">
-                          Use the email you registered with in the RepTrackrr app
+                          Use the email you registered with in the LiftL0g app
                         </p>
                       )}
                     </AnimatePresence>
@@ -193,11 +235,7 @@ export default function ManageSubscription() {
 
           {/* Feature tiles */}
           <div className="mt-6 grid grid-cols-3 gap-3 text-center">
-            {[
-              { icon: CreditCard, title: "Update Card", desc: "Change payment method" },
-              { icon: FileText, title: "Invoices", desc: "Download receipts" },
-              { icon: XCircle, title: "Cancel Plan", desc: "Access kept till end of period" },
-            ].map(({ icon: Icon, title, desc }) => (
+            {portalTiles.map(({ icon: Icon, title, desc }) => (
               <div key={title} className="p-4 rounded-xl border border-brand-border bg-brand-card/50">
                 <Icon className="w-5 h-5 text-slate-500 mx-auto mb-2" aria-hidden />
                 <p className="text-white text-xs font-semibold mb-0.5">{title}</p>
@@ -209,7 +247,7 @@ export default function ManageSubscription() {
           <p className="mt-6 text-center text-slate-600 text-xs">
             Need help?{" "}
             <a
-              href="mailto:support@reptrackrr.com"
+              href="mailto:support@liftl0g.com"
               className="text-slate-400 hover:text-brand-sky transition-colors underline underline-offset-2"
             >
               Contact support

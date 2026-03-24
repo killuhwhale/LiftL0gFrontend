@@ -47,7 +47,7 @@ export default function Cancel() {
               Try Premium Again
               <ArrowRight className="w-4 h-4" />
             </Link>
-            <a href="mailto:support@reptrackrr.com" className="btn-ghost">
+            <a href="mailto:support@liftl0g.com" className="btn-ghost">
               <MessageCircle className="w-4 h-4" />
               Ask a Question
             </a>

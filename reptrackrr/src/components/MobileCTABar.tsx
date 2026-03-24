@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Zap } from "lucide-react";
+import { useAuth } from "../context/AuthContext";
 
 /**
  * Sticky bottom CTA bar — appears on mobile only after the user has scrolled
@@ -17,6 +18,7 @@ export default function MobileCTABar() {
   const [visible, setVisible] = useState(false);
   const navigate = useNavigate();
   const { pathname } = useLocation();
+  const { isPremium } = useAuth();
 
   useEffect(() => {
     if (HIDDEN_ON.includes(pathname)) {
@@ -34,7 +36,7 @@ export default function MobileCTABar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, [pathname]);
 
-  if (HIDDEN_ON.includes(pathname)) return null;
+  if (HIDDEN_ON.includes(pathname) || isPremium) return null;
 
   return (
     <AnimatePresence>

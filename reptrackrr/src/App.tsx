@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import { ToastProvider } from "./components/Toast";
+import { AuthProvider } from "./context/AuthContext";
 import ErrorBoundary from "./components/ErrorBoundary";
 import PageMeta from "./components/PageMeta";
 import SkipToContent from "./components/SkipToContent";
@@ -13,13 +14,17 @@ import MobileCTABar from "./components/MobileCTABar";
 // Each page is a separate chunk — only loads when the user navigates to it.
 // Home is eager (it's the entry point). Everything else is lazy.
 import Home from "./pages/Home";
-const Pricing          = lazy(() => import("./pages/Pricing"));
+const Pricing            = lazy(() => import("./pages/Pricing"));
+const AICredits          = lazy(() => import("./pages/AICredits"));
+const CreditsSuccess     = lazy(() => import("./pages/CreditsSuccess"));
 const ManageSubscription = lazy(() => import("./pages/ManageSubscription"));
-const Success          = lazy(() => import("./pages/Success"));
-const Cancel           = lazy(() => import("./pages/Cancel"));
-const Privacy          = lazy(() => import("./pages/Privacy"));
-const Terms            = lazy(() => import("./pages/Terms"));
-const NotFound         = lazy(() => import("./pages/NotFound"));
+const SignIn             = lazy(() => import("./pages/SignIn"));
+const ForgotPassword     = lazy(() => import("./pages/ForgotPassword"));
+const Success            = lazy(() => import("./pages/Success"));
+const Cancel             = lazy(() => import("./pages/Cancel"));
+const Privacy            = lazy(() => import("./pages/Privacy"));
+const Terms              = lazy(() => import("./pages/Terms"));
+const NotFound           = lazy(() => import("./pages/NotFound"));
 
 // ─── Page loading fallback ────────────────────────────────────────────────────
 function PageLoader() {
@@ -36,34 +41,51 @@ function PageLoader() {
 // ─── Per-page meta definitions ────────────────────────────────────────────────
 const PAGE_META: Record<string, { title: string; description: string }> = {
   "/": {
-    title: "RepTrackrr — Track Every Rep. Unlock Every Gain.",
+    title: "LiftL0g — Track Every Rep. Unlock Every Gain.",
     description:
       "The no-BS workout tracker that shows you exactly how hard you work — and proves you're getting stronger. Download free on iOS & Android.",
   },
   "/pricing": {
-    title: "Pricing — RepTrackrr Premium",
+    title: "Pricing — LiftL0g Premium",
     description:
       "One simple plan. AI workouts, zero ads, 15 sessions/day, world-class plans. Cancel anytime.",
   },
+  "/ai-credits": {
+    title: "AI Credits — LiftL0g",
+    description:
+      "Buy AI credits to generate personalized workouts and get expert coaching. No subscription — credits never expire.",
+  },
+  "/credits-success": {
+    title: "Credits Added! — LiftL0g",
+    description: "Your AI credits are ready. Open the app to generate workouts and chat with your AI coach.",
+  },
   "/manage-subscription": {
-    title: "Manage Subscription — RepTrackrr",
+    title: "Manage Subscription — LiftL0g",
     description: "Access your Stripe billing portal to update your card, view invoices, or cancel.",
   },
+  "/sign-in": {
+    title: "Sign In — LiftL0g",
+    description: "Sign in to manage your LiftL0g account.",
+  },
+  "/forgot-password": {
+    title: "Forgot Password — LiftL0g",
+    description: "Reset your LiftL0g password securely via the app.",
+  },
   "/success": {
-    title: "Welcome to Premium! — RepTrackrr",
+    title: "Welcome to Premium! — LiftL0g",
     description: "Your Premium membership is active. Open the app to unlock everything.",
   },
   "/cancel": {
-    title: "Checkout Cancelled — RepTrackrr",
+    title: "Checkout Cancelled — LiftL0g",
     description: "No worries — nothing was charged. Come back whenever you're ready.",
   },
   "/privacy": {
-    title: "Privacy Policy — RepTrackrr",
-    description: "How RepTrackrr collects, uses, and protects your data.",
+    title: "Privacy Policy — LiftL0g",
+    description: "How LiftL0g collects, uses, and protects your data.",
   },
   "/terms": {
-    title: "Terms of Service — RepTrackrr",
-    description: "RepTrackrr Terms of Service — subscriptions, usage limits, and your rights.",
+    title: "Terms of Service — LiftL0g",
+    description: "LiftL0g Terms of Service — subscriptions, usage limits, and your rights.",
   },
 };
 
@@ -78,7 +100,7 @@ function ScrollToTop() {
 function MetaUpdater() {
   const { pathname } = useLocation();
   const meta = PAGE_META[pathname] ?? {
-    title: "RepTrackrr — Track Every Rep. Unlock Every Gain.",
+    title: "LiftL0g — Track Every Rep. Unlock Every Gain.",
     description: "The premium workout tracker for serious athletes.",
   };
   return <PageMeta title={meta.title} description={meta.description} />;
@@ -101,6 +123,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <ToastProvider>
+        <AuthProvider>
         <ErrorBoundary>
           <ScrollToTop />
           <MetaUpdater />
@@ -110,7 +133,11 @@ export default function App() {
               <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/pricing" element={<Pricing />} />
+                <Route path="/ai-credits" element={<AICredits />} />
+                <Route path="/credits-success" element={<CreditsSuccess />} />
                 <Route path="/manage-subscription" element={<ManageSubscription />} />
+                <Route path="/sign-in" element={<SignIn />} />
+                <Route path="/forgot-password" element={<ForgotPassword />} />
                 <Route path="/success" element={<Success />} />
                 <Route path="/cancel" element={<Cancel />} />
                 <Route path="/privacy" element={<Privacy />} />
@@ -120,6 +147,7 @@ export default function App() {
             </Suspense>
           </Layout>
         </ErrorBoundary>
+        </AuthProvider>
       </ToastProvider>
     </BrowserRouter>
   );
